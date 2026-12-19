@@ -103,14 +103,14 @@ a{color:inherit;text-decoration:none}
 .lock .led{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.22)}
 .hint{position:absolute;top:16px;left:0;right:0;text-align:center;font-size:12.5px;color:rgba(255,255,255,.72);z-index:3}
 .scan .foot{padding:0 22px 26px}
-.history{display:flex;gap:10px;margin-bottom:22px}
+.history{display:flex;gap:10px;margin-bottom:20px}
 .mini{
   flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);
   border-radius:16px;padding:11px 12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 }
 .mini .t{font-size:11.5px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.82)}
 .mini .p{font-size:13px;font-weight:700;margin-top:5px;letter-spacing:-.01em}
-.shutter{display:flex;align-items:center;justify-content:center}
+.shutter{display:flex;align-items:center;justify-content:center;width:100%}
 .shutter button{
   width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;
   background:#fff;position:relative;
@@ -121,7 +121,7 @@ a{color:inherit;text-decoration:none}
 .shutter button:active{transform:scale(.94)}
 
 /* ---------- generic white screens ---------- */
-.sheet{background:var(--paper);color:var(--ink);height:100%;display:flex;flex-direction:column}
+.sheet{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;min-height:0}
 .nav{padding:2px 22px 0;display:flex;align-items:center;gap:12px;flex:none}
 .back{
   width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;
@@ -129,7 +129,7 @@ a{color:inherit;text-decoration:none}
 }
 .back svg{width:16px;height:16px}
 .nav .label{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.body{flex:1;overflow-y:auto;padding:18px 22px 26px}
+.body{flex:1;min-height:0;overflow-y:auto;padding:18px 22px 30px}
 .body::-webkit-scrollbar{width:0}
 
 /* product row */
@@ -202,7 +202,7 @@ a{color:inherit;text-decoration:none}
 .trust .led{width:6px;height:6px;border-radius:50%;background:var(--green)}
 
 /* coffre */
-.coffre{padding:6px 22px 26px;overflow-y:auto;background:#FBFAF7;flex:1}
+.coffre{padding:6px 22px 30px;overflow-y:auto;background:#FBFAF7;flex:1;min-height:0}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:#0F1B2D;color:#fff;font-size:13px;font-weight:600;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:99;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .hero-card{background:var(--ink);color:#fff;border-radius:24px;padding:24px 22px;position:relative;overflow:hidden}
