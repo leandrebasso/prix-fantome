@@ -2,297 +2,189 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prix fantôme — maquette des 4 écrans</title>
-<meta name="description" content="Maquette interactive de Prix fantôme : scan, verdict, preuves et Coffre. Un verdict, pas un catalogue.">
-<meta property="og:title" content="Prix fantôme — maquette des 4 écrans">
-<meta property="og:description" content="Tu scannes, on te dit si tu te fais arnaquer. Maquette cliquable.">
-<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prix fantôme</title>
+<meta name="description" content="Tu scannes, on te dit si tu te fais arnaquer. Un verdict, trois preuves, pas un catalogue.">
+<meta name="theme-color" content="#0F1B2D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path fill='%23FF6B4A' fill-rule='evenodd' d='M17 4h14a6 6 0 0 1 6 6v29.6a1.9 1.9 0 0 1-2.5 1.8l-3.2-1.1a2.4 2.4 0 0 0-1.6 0l-3.2 1.1a2.4 2.4 0 0 1-1.6 0l-3.2-1.1a2.4 2.4 0 0 0-1.6 0l-3.2 1.1a2.4 2.4 0 0 1-1.6 0l-3.2-1.1a2.4 2.4 0 0 0-1.6 0L12 41.4A1.9 1.9 0 0 1 9.5 39.6V10a6 6 0 0 1 6-6Zm-.6 9.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="page">
+<div class="app">
 
-  <header class="top">
-    <div class="brand">
-      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset="1" stop-color="#FF5A36"/></linearGradient></defs><path fill="url(#g1)" fill-rule="evenodd" d="M17 4h14a6 6 0 0 1 6 6v29.6a1.9 1.9 0 0 1-2.5 1.8l-3.2-1.1a2.4 2.4 0 0 0-1.6 0l-3.2 1.1a2.4 2.4 0 0 1-1.6 0l-3.2-1.1a2.4 2.4 0 0 0-1.6 0l-3.2 1.1a2.4 2.4 0 0 1-1.6 0l-3.2-1.1a2.4 2.4 0 0 0-1.6 0L12 41.4A1.9 1.9 0 0 1 9.5 39.6V10a6 6 0 0 1 6-6Zm-.6 9.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"/></svg>
-      <div class="word">Prix fantôme<span>Maquette produit</span></div>
+  <!-- SCAN -->
+  <section class="view scan active" id="view-scan">
+    <header class="scan-head">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset="1" stop-color="#FF5A36"/></linearGradient></defs><path fill="url(#g1)" fill-rule="evenodd" d="M17 4h14a6 6 0 0 1 6 6v29.6a1.9 1.9 0 0 1-2.5 1.8l-3.2-1.1a2.4 2.4 0 0 0-1.6 0l-3.2 1.1a2.4 2.4 0 0 1-1.6 0l-3.2-1.1a2.4 2.4 0 0 0-1.6 0l-3.2 1.1a2.4 2.4 0 0 1-1.6 0l-3.2-1.1a2.4 2.4 0 0 0-1.6 0L12 41.4A1.9 1.9 0 0 1 9.5 39.6V10a6 6 0 0 1 6-6Zm-.6 9.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"/></svg>
+        <span>Prix fantôme</span>
+      </div>
+      <button class="icon-btn" id="btn-settings" aria-label="Réglages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a1.7 1.7 0 0 0-1.6-1H1a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 3 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4a1.7 1.7 0 0 0 1-1.6V2a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 15 3.7a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20 9v.1a1.7 1.7 0 0 0 1.6 1H22a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      </button>
+    </header>
+
+    <div class="cam" id="cam">
+      <video id="video" playsinline muted autoplay></video>
+      <div class="cam-fallback" id="cam-fallback">
+        <p>Caméra indisponible sur cet appareil ou refusée.</p>
+        <button class="btn ghost-btn" id="btn-gallery">Choisir une photo</button>
+      </div>
+      <div class="frame"><span></span><span></span><span></span><span></span><div class="scanline"></div></div>
+      <div class="cam-hint" id="cam-hint">Vise l'étiquette ou le produit</div>
     </div>
-    <div class="tagline">4 écrans · cliquable</div>
-  </header>
 
-  <section class="intro">
-    <h1>Tu scannes. On te dit si tu te fais <em>arnaquer</em>.</h1>
-    <p>Pas un comparateur, pas quarante liens. Un cadre qui se verrouille, un verdict, trois preuves. La maquette se navigue comme l'application.</p>
+    <div class="scan-foot">
+      <div class="quota" id="quota">10 scans restants aujourd'hui</div>
+      <button class="shutter" id="btn-shutter" aria-label="Scanner"></button>
+      <button class="link-btn" id="btn-manual">Saisir à la main</button>
+    </div>
+
+    <div class="history" id="history"></div>
   </section>
 
-  <div class="stage">
-
-    <div class="phone">
-      <div class="notch"></div>
-
-      <!-- 1. SCAN -->
-      <section class="screen scan active" id="s-scan">
-        <div class="bg"></div>
-        <div class="inner">
-          <div class="status light"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
-          <div class="scanbar">
-            <div class="name"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset="1" stop-color="#FF5A36"/></linearGradient></defs><path fill="url(#g2)" fill-rule="evenodd" d="M17 4h14a6 6 0 0 1 6 6v29.6a1.9 1.9 0 0 1-2.5 1.8l-3.2-1.1a2.4 2.4 0 0 0-1.6 0l-3.2 1.1a2.4 2.4 0 0 1-1.6 0l-3.2-1.1a2.4 2.4 0 0 0-1.6 0l-3.2 1.1a2.4 2.4 0 0 1-1.6 0l-3.2-1.1a2.4 2.4 0 0 0-1.6 0L12 41.4A1.9 1.9 0 0 1 9.5 39.6V10a6 6 0 0 1 6-6Zm-.6 9.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"/></svg>Prix fantôme</div>
-            <div class="quota">10 scans restants</div>
-          </div>
-          <div class="view">
-            <div class="hint">Vise le produit ou l'étiquette prix</div>
-            <div class="frame">
-              <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
-              <div class="lock"><span class="led"></span>Cadre verrouillé · 349,00 €</div>
-            </div>
-          </div>
-          <div class="foot">
-            <div class="history">
-              <div class="mini"><div class="t">Enceinte portable</div><div class="p">89 €</div></div>
-              <div class="mini"><div class="t">Cafetière à piston</div><div class="p">39 €</div></div>
-              <div class="mini"><div class="t">Chargeur 65 W</div><div class="p">25 €</div></div>
-            </div>
-            <div class="shutter"><button aria-label="Scanner le produit" onclick="go('s-verdict')"></button></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. VERDICT -->
-      <section class="screen sheet" id="s-verdict">
-        <div class="status"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
-        <div class="nav">
-          <button class="back" aria-label="Revenir au scan" onclick="go('s-scan')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#0F1B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-          </button>
-          <div class="label">Verdict</div>
-        </div>
-        <div class="body">
-          <div class="prow">
-            <div class="ph"><img src="images/produit.jpg" alt="Casque sans fil"></div>
-            <div>
-              <div class="name">Casque sans fil à réduction de bruit</div>
-              <div class="meta">Vu chez Fnac République · 349,00 €</div>
-            </div>
-          </div>
-
-          <div class="vblock" id="vblock">
-            <div class="verdict"><span class="word" id="vword">PARS</span><span class="arrow">→</span></div>
-            <p class="vline" id="vline">32 € de moins en ligne. Tu économises 120 €, soit 34 % du prix affiché.</p>
-            <div class="vnote">V2 · demande l'historique de prix</div>
-          </div>
-
-          <div class="prices">
-            <div>
-              <div class="lbl">Prix affiché</div>
-              <div class="old" id="vold">349,00 €</div>
-            </div>
-            <div class="ghost">
-              <div class="lbl">Prix fantôme</div>
-              <div class="amount" id="vghost">229,00 €</div>
-              <div class="under" id="vunder">chez 3 marchands en ligne</div>
-            </div>
-          </div>
-          <div class="save" id="vsave">−34 % · 120 € gardés</div>
-
-          <div class="evidence">
-            <div class="ev" onclick="go('s-preuves')"><div class="ic">🛒</div><div class="t"><b>Neuf en ligne</b><span>3 marchands vérifiés</span></div><div class="p">229 €</div><div class="ch">›</div></div>
-            <div class="ev" onclick="go('s-preuves')"><div class="ic">♻️</div><div class="t"><b>Occasion vérifiée</b><span>État très bon, garanti 12 mois</span></div><div class="p">249 €</div><div class="ch">›</div></div>
-            <div class="ev" onclick="go('s-preuves')"><div class="ic">📍</div><div class="t"><b>À 800 m d'ici</b><span>En stock, retrait sous 1 h</span></div><div class="p">319 €</div><div class="ch">›</div></div>
-          </div>
-
-          <div class="cta">
-            <button class="btn primary" onclick="go('s-preuves')">Réserver au prix bas</button>
-            <button class="btn ghost-btn" onclick="toast('Alerte posée : on te prévient si le prix baisse.')">Me prévenir si ça baisse</button>
-            <button class="btn text" onclick="toast('Ajouté au Coffre.')">Ajouter à ma liste</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. PREUVES -->
-      <section class="screen sheet" id="s-preuves">
-        <div class="status"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
-        <div class="nav">
-          <button class="back" aria-label="Revenir au verdict" onclick="go('s-verdict')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#0F1B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-          </button>
-          <div class="label">Preuves</div>
-        </div>
-        <div class="body">
-          <div class="proof-title">3 preuves, pas 40 liens</div>
-          <div class="proof-sub">Même modèle exact, mêmes références. Les accessoires et les versions précédentes sont écartés.</div>
-
-          <div class="card">
-            <div class="head"><div class="kind">Neuf en ligne</div><div class="delta">−120 €</div></div>
-            <div class="price">229,00 €</div>
-            <div class="src">Marchand vérifié · livraison mardi</div>
-            <div class="trust"><span class="led"></span>Prix relevé il y a 4 minutes</div>
-            <div class="row"><div class="note">Retour 30 jours</div><div class="link" onclick="toast('Ouverture du marchand dans l\'app.')">Voir l'offre</div></div>
-          </div>
-
-          <div class="card">
-            <div class="head"><div class="kind">Occasion vérifiée</div><div class="delta">−100 €</div></div>
-            <div class="price">249,00 €</div>
-            <div class="src">Reconditionné · état très bon</div>
-            <div class="trust"><span class="led"></span>Garantie 12 mois, testé</div>
-            <div class="row"><div class="note">Expédié sous 48 h</div><div class="link" onclick="toast('Ouverture du marchand dans l\'app.')">Voir l'offre</div></div>
-          </div>
-
-          <div class="card">
-            <div class="head"><div class="kind">À 800 m d'ici</div><div class="delta up">−30 €</div></div>
-            <div class="price">319,00 €</div>
-            <div class="src">Fnac République · 2 en stock</div>
-            <div class="trust"><span class="led"></span>Réservation possible 2 h</div>
-            <div class="row"><div class="note">Retrait sous 1 h</div><div class="link" onclick="toast('Réservation envoyée au magasin.')">Réserver</div></div>
-          </div>
-
-          <div class="cta">
-            <button class="btn primary" onclick="toast('Réservation lancée au prix de 229 €.')">Réserver à 229 €</button>
-            <button class="btn text" onclick="go('s-verdict')">Revenir au verdict</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. COFFRE -->
-      <section class="screen sheet" id="s-coffre">
-        <div class="status"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
-        <div class="nav">
-          <button class="back" aria-label="Revenir au scan" onclick="go('s-scan')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#0F1B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-          </button>
-          <div class="label">Le Coffre</div>
-        </div>
-        <div class="coffre">
-          <div class="hero-card">
-            <div class="k">Évité en décembre</div>
-            <div class="sum">143,00 €</div>
-            <div class="cap">sur 4 produits scannés</div>
-            <div class="bars">
-              <div class="b" style="height:18%"></div>
-              <div class="b" style="height:34%"></div>
-              <div class="b on" style="height:88%"></div>
-              <div class="b" style="height:52%"></div>
-            </div>
-            <div class="legend"><span>S1</span><span>S2</span><span>S3</span><span>S4</span></div>
-          </div>
-
-          <h3>Ce que tu as scanné</h3>
-          <div class="item"><div class="ph"><img src="images/produit.jpg" alt=""></div><div class="t"><b>Casque sans fil</b><span>Acheté 229 € au lieu de 349 €</span></div><div class="s">+120 €</div></div>
-          <div class="item"><div class="ph">EN</div><div class="t"><b>Enceinte portable</b><span>Achetée 71 € au lieu de 89 €</span></div><div class="s">+18 €</div></div>
-          <div class="item"><div class="ph">CA</div><div class="t"><b>Cafetière à piston</b><span>Achetée 34 € au lieu de 39 €</span></div><div class="s">+5 €</div></div>
-          <div class="item"><div class="ph">CH</div><div class="t"><b>Chargeur 65 W</b><span>Prix correct, acheté sur place</span></div><div class="s" style="color:#9CA3AF">0 €</div></div>
-
-          <div class="premium">
-            <div class="txt"><b>Prix fantôme Premium</b><span>Scans illimités, alertes, historique</span></div>
-            <div class="price">3,99 €<br><span style="font-size:10px;color:#9CA3AF;font-weight:500">par mois</span></div>
-          </div>
-        </div>
-      </section>
+  <!-- VERDICT -->
+  <section class="view verdict" id="view-verdict">
+    <div class="v-top">
+      <button class="back" id="btn-back" aria-label="Retour">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="v-brand">Prix fantôme</div>
+      <button class="icon-btn dark" id="btn-settings-2" aria-label="Réglages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a1.7 1.7 0 0 0-1.6-1H1a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 3 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4a1.7 1.7 0 0 0 1-1.6V2a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 15 3.7a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20 9v.1a1.7 1.7 0 0 0 1.6 1H22a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      </button>
     </div>
 
-    <div class="controls">
-      <div class="seg" role="tablist" aria-label="Écrans">
-        <button class="on" data-screen="s-scan" onclick="go('s-scan')">Scan</button>
-        <button data-screen="s-verdict" onclick="go('s-verdict')">Verdict</button>
-        <button data-screen="s-preuves" onclick="go('s-preuves')">Preuves</button>
-        <button data-screen="s-coffre" onclick="go('s-coffre')">Coffre</button>
+    <div class="v-hero" id="v-hero"></div>
+    <div class="v-word" id="v-word">—</div>
+    <p class="v-sentence" id="v-sentence"></p>
+
+    <div class="prices">
+      <div class="p-col">
+        <span class="p-lbl">Prix affiché</span>
+        <span class="p-old" id="p-old">—</span>
       </div>
-      <div class="states">
-        <span>Verdict :</span>
-        <button class="chip on" data-state="pars" onclick="setVerdict('pars')">PARS</button>
-        <button class="chip" data-state="achete" onclick="setVerdict('achete')">ACHÈTE ICI</button>
-        <button class="chip" data-state="attends" onclick="setVerdict('attends')">ATTENDS <span class="v2">V2</span></button>
+      <div class="p-col">
+        <span class="p-lbl">Prix fantôme</span>
+        <span class="p-ghost" id="p-ghost">—</span>
       </div>
-      <p class="caption">Le bouton rond lance le scan, les lignes de preuves ouvrent le détail. « ATTENDS » est montré pour mémoire : sans historique de prix, on ne le livre pas au lancement.</p>
+    </div>
+    <div class="save" id="v-save"></div>
+
+    <div class="proof-wrap">
+      <div class="proof-title">Les preuves</div>
+      <div class="proof-sub" id="proof-sub"></div>
+      <div id="proofs"></div>
     </div>
 
-  </div>
-
-  <section class="spec">
-    <h2>Réglages retenus</h2>
-    <div class="grid">
-      <div class="cell">
-        <div class="lab">Couleurs</div>
-        <div class="swatches">
-          <div class="sw" style="background:#0F1B2D" title="#0F1B2D"></div>
-          <div class="sw" style="background:#FF6B4A" title="#FF6B4A"></div>
-          <div class="sw" style="background:#22C55E" title="#22C55E"></div>
-          <div class="sw" style="background:#FF4D4D" title="#FF4D4D"></div>
-        </div>
-        <div class="val" style="margin-top:10px">Nuit, corail, vert, rouge<small>#0F1B2D · #FF6B4A · #22C55E · #FF4D4D</small></div>
-      </div>
-      <div class="cell">
-        <div class="lab">Typographie</div>
-        <div class="val" style="font-size:34px;font-weight:800;letter-spacing:-.04em">229 €</div>
-        <div class="val" style="margin-top:8px">Inter<small>Prix en extra-gras, 48 px minimum</small></div>
-      </div>
-      <div class="cell">
-        <div class="lab">Formes</div>
-        <div class="val">Cartes 20 px · boutons 56 px<small>Pilules pleines, aucun angle vif</small></div>
-      </div>
-      <div class="cell">
-        <div class="lab">Logo</div>
-        <div style="display:flex;align-items:center;gap:12px">
-          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset="1" stop-color="#FF5A36"/></linearGradient></defs><path fill="url(#g3)" fill-rule="evenodd" d="M17 4h14a6 6 0 0 1 6 6v29.6a1.9 1.9 0 0 1-2.5 1.8l-3.2-1.1a2.4 2.4 0 0 0-1.6 0l-3.2 1.1a2.4 2.4 0 0 1-1.6 0l-3.2-1.1a2.4 2.4 0 0 0-1.6 0l-3.2 1.1a2.4 2.4 0 0 1-1.6 0l-3.2-1.1a2.4 2.4 0 0 0-1.6 0L12 41.4A1.9 1.9 0 0 1 9.5 39.6V10a6 6 0 0 1 6-6Zm-.6 9.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"/></svg>
-          <div class="val">Étiquette-fantôme<small>L'œil est le trou de l'étiquette</small></div>
-        </div>
-      </div>
+    <div class="v-actions">
+      <button class="btn primary" id="btn-watch">Me prévenir si ça baisse</button>
+      <button class="btn ghost-btn dark-ghost" id="btn-scan-again">Scanner autre chose</button>
     </div>
   </section>
 
-  <div class="foot">
-    <span>Prix fantôme — maquette, données fictives.</span>
-    <span>4 écrans · scan, verdict, preuves, coffre</span>
+  <!-- COFFRE -->
+  <section class="view coffre" id="view-coffre">
+    <header class="coffre-head">
+      <div class="brand dark-brand">
+        <svg class="mark small" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset="1" stop-color="#FF5A36"/></linearGradient></defs><path fill="url(#g3)" fill-rule="evenodd" d="M17 4h14a6 6 0 0 1 6 6v29.6a1.9 1.9 0 0 1-2.5 1.8l-3.2-1.1a2.4 2.4 0 0 0-1.6 0l-3.2 1.1a2.4 2.4 0 0 1-1.6 0l-3.2-1.1a2.4 2.4 0 0 0-1.6 0l-3.2 1.1a2.4 2.4 0 0 1-1.6 0l-3.2-1.1a2.4 2.4 0 0 0-1.6 0L12 41.4A1.9 1.9 0 0 1 9.5 39.6V10a6 6 0 0 1 6-6Zm-.6 9.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"/></svg>
+        <span>Le Coffre</span>
+      </div>
+      <button class="icon-btn dark" id="btn-settings-3" aria-label="Réglages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a1.7 1.7 0 0 0-1.6-1H1a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 3 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4a1.7 1.7 0 0 0 1-1.6V2a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 15 3.7a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20 9v.1a1.7 1.7 0 0 0 1.6 1H22a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      </button>
+    </header>
+
+    <div class="hero-card">
+      <div class="k">Évité ce mois-ci</div>
+      <div class="sum" id="c-sum">0 €</div>
+      <div class="cap" id="c-cap">Aucun scan pour l'instant</div>
+      <div class="bars" id="c-bars"></div>
+    </div>
+
+    <div class="c-tools">
+      <button class="btn ghost-btn" id="btn-watch-all">Revérifier les prix</button>
+      <span class="c-note" id="c-note">1 fois par jour</span>
+    </div>
+
+    <div id="c-list"></div>
+  </section>
+
+  <!-- NAV -->
+  <nav class="tabbar">
+    <button class="tab active" data-go="scan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="3.2"/></svg>
+      Scanner
+    </button>
+    <button class="tab" data-go="coffre">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M8 15h3"/></svg>
+      Coffre
+    </button>
+  </nav>
+
+  <!-- OVERLAY: progress -->
+  <div class="overlay" id="overlay">
+    <div class="loader"></div>
+    <div class="ov-title" id="ov-title">Lecture de l'étiquette…</div>
+    <div class="ov-sub" id="ov-sub">Le fantôme compare trois marchés.</div>
   </div>
+
+  <!-- SHEET: settings -->
+  <div class="sheet" id="sheet">
+    <div class="sheet-inner">
+      <div class="grab"></div>
+      <h2>Réglages</h2>
+      <label class="fld">
+        <span>Adresse du serveur</span>
+        <input id="in-api" type="url" placeholder="https://ton-vps.exemple.fr" autocapitalize="off" autocorrect="off">
+      </label>
+      <p class="hint" id="health-line">Serveur non testé.</p>
+      <button class="btn primary" id="btn-test">Tester la connexion</button>
+      <div class="sep"></div>
+      <div class="kv"><span>Scans aujourd'hui</span><b id="st-scans">0 / 10</b></div>
+      <div class="kv"><span>Produits au Coffre</span><b id="st-coffre">0</b></div>
+      <div class="kv"><span>Abonnement</span><b>Gratuit</b></div>
+      <p class="hint">Les clés Groq et SerpApi restent sur le serveur, jamais dans le navigateur.</p>
+      <button class="btn ghost-btn" id="btn-close-sheet">Fermer</button>
+    </div>
+  </div>
+
+  <!-- SHEET: setup -->
+  <div class="sheet" id="setup">
+    <div class="sheet-inner">
+      <div class="grab"></div>
+      <h2>Un serveur à brancher</h2>
+      <p class="hint">L'application est réelle : elle lit l'étiquette, interroge trois marchés et rend un verdict. Il lui manque son petit serveur, celui qui garde les clés et interroge Groq et SerpApi.</p>
+      <pre class="code">cd /opt/prix-fantome
+cp .env.example .env   # colle GROQ_API_KEY et SERPAPI_KEY
+sudo bash install.sh</pre>
+      <p class="hint">Puis colle ici l'adresse renvoyée par le script.</p>
+      <button class="btn primary" id="btn-open-settings">Saisir l'adresse</button>
+      <button class="btn ghost-btn" id="btn-close-setup">Plus tard</button>
+    </div>
+  </div>
+
+  <!-- SHEET: manual -->
+  <div class="sheet" id="manual">
+    <div class="sheet-inner">
+      <div class="grab"></div>
+      <h2>Saisir à la main</h2>
+      <label class="fld"><span>Produit</span><input id="in-name" type="text" placeholder="Casque Sony WH-1000XM5"></label>
+      <label class="fld"><span>Prix affiché en magasin (€)</span><input id="in-price" type="number" inputmode="decimal" placeholder="349"></label>
+      <button class="btn primary" id="btn-send-manual">Comparer</button>
+      <button class="btn ghost-btn" id="btn-close-manual">Annuler</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 </div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-const screens = ['s-scan','s-verdict','s-preuves','s-coffre'];
-function go(id){
-  screens.forEach(s => document.getElementById(s).classList.toggle('active', s === id));
-  document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.screen === id));
-  const body = document.querySelector('#' + id + ' .body');
-  if (body) body.scrollTop = 0;
-}
-const states = {
-  pars: {word:'PARS', cls:'', old:'349,00 €', ghost:'229,00 €', under:'chez 3 marchands en ligne',
-         line:'32 € de moins en ligne. Tu économises 120 €, soit 34 % du prix affiché.',
-         save:'−34 % · 120 € gardés', arrow:'→'},
-  achete: {word:'ACHÈTE ICI', cls:'achete', old:'349,00 €', ghost:'349,00 €', under:'aucune offre sous ce prix',
-         line:'C\'est le moins cher autour de toi. Aucune offre sérieuse sous 349 € à moins de 8 km.',
-         save:'Le moins cher constaté', arrow:'✓'},
-  attends: {word:'ATTENDS', cls:'attends', old:'349,00 €', ghost:'279,00 €', under:'prévision, pas une offre',
-         line:'Il est passé sous 300 € trois fois ce trimestre. Une baisse est probable vendredi.',
-         save:'−20 % probable', arrow:'↓'}
-};
-function setVerdict(key){
-  const d = states[key];
-  const block = document.getElementById('vblock');
-  block.className = 'vblock ' + d.cls;
-  document.getElementById('vword').textContent = d.word;
-  document.querySelector('#vblock .arrow').textContent = d.arrow;
-  document.getElementById('vline').textContent = d.line;
-  document.getElementById('vold').textContent = d.old;
-  document.getElementById('vghost').textContent = d.ghost;
-  document.getElementById('vunder').textContent = d.under;
-  document.getElementById('vsave').textContent = d.save;
-  document.querySelectorAll('.states .chip').forEach(c => c.classList.toggle('on', c.dataset.state === key));
-  if (!document.getElementById('s-verdict').classList.contains('active')) go('s-verdict');
-}
-let toastTimer;
-function toast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
