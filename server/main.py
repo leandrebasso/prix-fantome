@@ -308,10 +308,30 @@ async def scan(req: Request):
         shop.sort(key=lambda x: x["price"])
         ebay.sort(key=lambda x: x["price"])
         online, used = shop[:10], ebay[:8]
-        filt = await filter_offers(client, product, online, used) if (online or used) else {}
+        try:
+            filt = await filter_offers(client, product, online, used) if (online or used) else {}
+        except Exception:
+            filt = {}
         kept_new, kept_used = pick(online, filt.get("new")), pick(used, filt.get("used"))
+        # filet de securite : si le tri LLM echoue, on garde les moins cheres, sans jamais inventer
+        if not kept_new and online:
+            kept_new = online[:2]
+        if not kept_used and used:
+            kept_used = used[:1]
         proofs = {"new": kept_new, "used": kept_used, "local": local[:2]}
-        v = await verdict(client, product, proofs)
+        try:
+            v = await verdict(client, product, proofs)
+        except Exception:
+            best_new = kept_new[0]["price"] if kept_new else None
+            best_used = kept_used[0]["price"] if kept_used else None
+            ghost = best_new if best_new is not None else best_used
+            sp = product.get("store_price")
+            gap = (sp - ghost) / ghost if (sp and ghost) else None
+            v = {"decision": enforce("", gap), "ghost_price": ghost, "best_new": best_new,
+                 "best_used": best_used,
+                 "gap_pct": round(gap * 100, 1) if gap is not None else None,
+                 "sentence": ("Le fantome n'a pas pu rendre son verdict complet, mais le prix le plus bas est la."
+                              if ghost else "Aucun comparatif fiable : le fantome prefere ne rien affirmer.")}
 
     quota_add(ip)
     out_proofs = []
