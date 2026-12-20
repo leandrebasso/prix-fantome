@@ -234,4 +234,13 @@ body{
   opacity:0;pointer-events:none;transition:.3s var(--pop);z-index:80;max-width:88%;text-align:center;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* barre d'onglets sur l'écran sombre : fond navy, contraste des pastilles */
+.view.scan.active ~ .tabbar{background:linear-gradient(rgba(10,18,32,0),rgba(10,18,32,.97) 45%)}
+.view.scan.active ~ .tabbar .tab{background:rgba(255,255,255,.10);color:#DCE5F1;border-color:rgba(255,255,255,.16)}
+.view.scan.active ~ .tabbar .tab.active{background:#fff;color:var(--ink);border-color:#fff}
+/* sans flux caméra : on coupe la ligne de scan et on adoucit les crochets */
+.cam.no-stream .scanline{display:none}
+.cam.no-stream .frame span{border-color:rgba(255,107,74,.45)}
+
 @media (min-width:560px){.app{height:min(100dvh,940px);margin-top:max(0px,calc((100dvh - 940px)/2));border-radius:34px;box-shadow:0 40px 90px -40px #000}}
